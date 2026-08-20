@@ -1,0 +1,30 @@
+# Render blueprint for the API. Import this repo at
+# https://dashboard.render.com/select-repo?type=blueprint
+#
+# COGNODB_URI and COGNODB_PASSWORD are marked sync:false — Render prompts for
+# them on first deploy and stores them as secrets. They are never in this file.
+services:
+  - type: web
+    name: depgraph-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: APP_ENV
+        value: production
+      - key: COGNODB_USER
+        value: cognodb
+      - key: COGNODB_DATABASE
+        value: neo4j
+      - key: COGNODB_URI
+        sync: false
+      - key: COGNODB_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
